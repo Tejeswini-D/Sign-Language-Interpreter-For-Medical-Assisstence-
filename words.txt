@@ -3,3 +3,10 @@ yes
 no
 help
 pain
+doctor
+blood
+breathe
+headache
+chest-ache
+ambulance
+diarrhea
