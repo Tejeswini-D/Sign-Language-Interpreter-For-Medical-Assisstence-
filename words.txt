@@ -1,0 +1,5 @@
+water
+yes
+no
+help
+pain
