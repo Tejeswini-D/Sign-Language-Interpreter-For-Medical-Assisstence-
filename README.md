@@ -1,4 +1,4 @@
----------------------------------------------------SIGN LANGUAGE INTERPRETER FOR MEDICAL ASSISSTANCE------------------------------------------------------------------
+--------SIGN LANGUAGE INTERPRETER FOR MEDICAL ASSISSTANCE------------
 Problem Statement - In everyday hospital scenarious, dumb and deaf people find it hard to communicate their exact needs to the medical staff. In order for them to
 communicate they need to have either a  translater avaialable or rely on internet sources. This creates numerous problems and prolongs communication between the
 patient and staff.
