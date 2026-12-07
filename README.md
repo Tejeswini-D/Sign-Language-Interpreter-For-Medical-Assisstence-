@@ -1,8 +1,7 @@
 # Sign Language Interpreter for Medical Assistance
 
 A real-time sign language interpreter that helps patients communicate basic medical needs to hospital staff. It reads hand and body landmarks from a webcam, classifies the sign with a machine-learning model, and shows the recognized word on screen.
-
-> **Status:** early prototype. It recognizes a small vocabulary of **static** signs. It is a communication aid, **not** a replacement for a qualified sign language interpreter. See [Limitations](#limitations).
+**It recognizes a small vocabulary of **static** signs. It is a communication aid, **not** a replacement for a qualified sign language interpreter.**
 
 ## Features
 
@@ -44,27 +43,6 @@ Confidence threshold + majority vote over the last 10 frames ──► displayed
 
 Missing hands or pose are filled with zeros so the feature vector is always 225 values long.
 
-## Project structure
-
-```
-.
-├── collect_hands_pose.py        # Record training samples from the webcam
-├── sign_data_hands_pose.csv     # Training dataset (798 samples, 7 signs)
-├── train_model.py               # Train the Random Forest and save the model
-├── asl_model_hands_pose.pkl     # Trained model
-├── live_ui.py                   # Real-time interpreter (OpenCV window)
-├── predictor.py                 # Reusable prediction logic used by the web UI
-├── app.py                       # Streamlit web UI
-└── requirements.txt             # Python dependencies
-```
-
-## Getting started
-
-### Requirements
-
-- Python 3.9–3.12
-- A webcam
-
 ### Installation
 
 ```bash
@@ -78,7 +56,7 @@ pip install -r requirements.txt
 
 > **Version notes**
 > - The saved model was trained with **scikit-learn 1.7.2**. Other versions may load it with warnings or fail, so keep the pinned version or retrain with `train_model.py`.
-> - The scripts use MediaPipe's legacy `mp.solutions` API. Newer MediaPipe releases removed it, so use a version that still includes it (for example `0.10.14`).
+> - The scripts use MediaPipe's legacy `mp.solutions` API. Newer MediaPipe releases removed it, so use a version that still includes it (`0.10.14`).
 
 ## Usage
 
@@ -127,25 +105,8 @@ This reads `sign_data_hands_pose.csv`, trains a 200-tree Random Forest, and over
 - **Small vocabulary** of 7 signs.
 - **Not for critical decisions.** Always confirm the recognized sign with the patient. Do not rely on this tool in emergencies or for medical decisions.
 
-## Roadmap
-
-- [ ] Normalize landmarks (hand-relative and body-relative) so position and distance matter less
-- [ ] Add an "idle / no sign" class
-- [ ] Record sequences and support moving signs (LSTM / GRU / 1D-CNN)
-- [ ] Collect data from more signers, lighting conditions and camera angles
-- [ ] Evaluate with signer-independent splits and a confusion matrix
-- [ ] Expand the medical vocabulary (fever, allergy, medication, emergency, …)
-- [ ] Sentence-level output
-- [ ] Support for regional sign languages (for example Arabic Sign Language)
-
 ## Tech stack
-
 Python · OpenCV · MediaPipe · scikit-learn · pandas · NumPy · Streamlit
-
-## Acknowledgements
-
-- [MediaPipe](https://developers.google.com/mediapipe) for hand and pose landmark detection
-- [WLASL](https://dxli94.github.io/WLASL/) as a reference dataset for sign language recognition
 
 ## Author
 
