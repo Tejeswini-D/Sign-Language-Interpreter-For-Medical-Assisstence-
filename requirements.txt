@@ -1,16 +1,16 @@
-# The saved model (asl_model_hands_pose.pkl) was trained with scikit-learn 1.7.2.
-scikit-learn==1.7.2
-joblib
-numpy
-pandas
 
-# MediaPipe must be a version that still includes the legacy mp.solutions API
-# (your existing scripts use it). Run `pip show mediapipe` on the machine where
-# collect_hands_pose.py works and pin that exact version here.
-mediapipe==0.10.32
-opencv-python-headless
+# Machine Learning
+scikit-learn==1.7.2
+joblib==1.4.2
+numpy==1.26.4
+pandas==2.2.3
+
+# MediaPipe and computer vision
+mediapipe==0.10.18
+opencv-contrib-python==4.10.0.84
+protobuf==4.25.6
 
 # Web UI
-streamlit
-streamlit-webrtc
-av
+streamlit==1.41.1
+streamlit-webrtc==0.47.9
+av==13.1.0
