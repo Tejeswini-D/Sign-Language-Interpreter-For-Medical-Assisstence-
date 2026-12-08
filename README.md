@@ -57,9 +57,6 @@ Missing hands or pose are filled with zeros so the feature vector is always 225 
 ├── app.py                       # Streamlit web UI
 └── requirements.txt             # Python dependencies
 ```
-
-## Getting started
-
 ### Requirements
 
 - Python 3.9–3.12
