@@ -38,7 +38,7 @@ POSE_OPTIONS: dict[str, tuple[int, ...]] = {
     "option_b": (0, 11, 12, 13, 14, 15, 16),
     "torso_arms": (0, 11, 12, 13, 14, 15, 16),
 }
-DEFAULT_POSE_OPTION = "option_b"
+DEFAULT_POSE_OPTION = "option_a"
 
 RAW_FEATURE_COLUMNS: list[str] = (
     [
@@ -101,8 +101,8 @@ def get_model_feature_names(
     return hand_names + pose_names + list(PRESENCE_FEATURE_NAMES)
 
 
-POSE_INDICES: tuple[int, ...] = resolve_pose_indices(DEFAULT_POSE_OPTION)
-MODEL_FEATURE_NAMES: list[str] = get_model_feature_names(DEFAULT_POSE_OPTION)
+POSE_INDICES: list[int] = list(range(23))
+MODEL_FEATURE_NAMES: list[str] = get_model_feature_names(POSE_INDICES)
 
 
 def validate_finite(array: np.ndarray, name: str = "array") -> np.ndarray:
