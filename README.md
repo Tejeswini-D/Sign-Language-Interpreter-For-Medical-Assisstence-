@@ -75,7 +75,7 @@ pip install -r requirements.txt
 
 > **Version notes**
 > - The saved model was trained with **scikit-learn 1.7.2**. Other versions may load it with warnings or fail, so keep the pinned version or retrain with `train_model.py`.
-> - The scripts use MediaPipe's legacy `mp.solutions` API. Newer MediaPipe releases removed it, so use a version that still includes it (for example `0.10.14`).
+> - The scripts use MediaPipe's legacy `mp.solutions` API. Newer MediaPipe releases removed it, so use a version that still includes it (for example `0.10.18`).
 
 ## Usage
 
