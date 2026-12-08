@@ -90,14 +90,6 @@ python live_ui.py
 
 Show a sign to the camera. The detected word and confidence appear at the bottom of the window. Press **Q** to quit.
 
-### 2. Run the web UI
-
-```bash
-streamlit run app.py
-```
-
-Click **START** and allow camera access. The page shows the live camera view with landmarks, the detected sign with a confidence bar, and a message builder: confirm a sign to add it to the message, then undo, clear, or read it aloud.
-
 ### 3. Record your own data
 
 1. Open `collect_hands_pose.py` and set the `label` variable at the top (for example `label = "pain"`).
@@ -126,17 +118,14 @@ This reads `sign_data_hands_pose.csv`, trains a 200-tree Random Forest, and over
 - **Sensitive to position.** Features are raw screen coordinates, so moving closer, farther or sideways changes the input.
 - **Small vocabulary** of 7 signs.
 - **Not for critical decisions.** Always confirm the recognized sign with the patient. Do not rely on this tool in emergencies or for medical decisions.
+- **Web-Application is still under works**
 
 ## Roadmap
 
 - [ ] Normalize landmarks (hand-relative and body-relative) so position and distance matter less
-- [ ] Add an "idle / no sign" class
-- [ ] Record sequences and support moving signs (LSTM / GRU / 1D-CNN)
 - [ ] Collect data from more signers, lighting conditions and camera angles
 - [ ] Evaluate with signer-independent splits and a confusion matrix
-- [ ] Expand the medical vocabulary (fever, allergy, medication, emergency, …)
-- [ ] Sentence-level output
-- [ ] Support for regional sign languages (for example Arabic Sign Language)
+- [ ] Expand the medical vocabulary (fever, allergy, medication, emergency etc.
 
 ## Tech stack
 
